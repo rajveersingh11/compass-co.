@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-alpine: #0b2b26;
+  --color-evergreen: #165a51;
+  --color-terracotta: #e06d3b;
+  --color-terracotta-hover: #c85626;
+  --color-whatsapp: #25d366;
+  --color-sand: #f9f8f4;
+  --color-border-sand: #e2dfd7;
+  --color-ink: #2d3b38;
+  --color-muted: #61736f;
+
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #f9f8f4;
+    color: #2d3b38;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.travel-card {
+  background-color: #ffffff;
+  border: 1px solid #e2dfd7;
+  border-radius: 12px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.travel-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -12px rgba(11, 43, 38, 0.12);
+}
+
+.travel-card-img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.travel-card:hover .travel-card-img {
+  transform: scale(1.04);
+}
+
+/* Hide scrollbars on horizontal mobile strips while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print-to-PDF styling for branded Compass & Co. itinerary export */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0b2b26 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-drawer-root {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    display: block !important;
+    height: auto !important;
+  }
+  .print-drawer-panel {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  .print-drawer-scroll {
+    overflow: visible !important;
+  }
+}
